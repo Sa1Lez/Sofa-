@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Для Сони ✨</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,400;1,500&family=Great+Vibes&family=Montserrat:wght@300;400&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        html, body {
+            overflow: hidden;
+            height: 100%;
+            width: 100%;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Cormorant Garamond', serif;
+            background: linear-gradient(135deg, #0f1a2e 0%, #1a2a4a 50%, #2c3e60 100%);
+            background-size: 400% 400%;
+            animation: gradientBG 20s ease infinite;
+            padding: 20px;
+            position: relative;
+        }
+
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* Мягкие светящиеся пятна на фоне */
+        .glow {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(80px);
+            opacity: 0.4;
+            z-index: 0;
+            pointer-events: none;
+        }
+        .glow1 { width: 350px; height: 350px; background: #d4a574; top: -80px; left: -80px; animation: float1 12s ease-in-out infinite; }
+        .glow2 { width: 450px; height: 450px; background: #6b7fa8; bottom: -120px; right: -120px; animation: float2 15s ease-in-out infinite; }
+        .glow3 { width: 250px; height: 250px; background: #c9a87c; top: 40%; left: 60%; animation: float1 10s ease-in-out infinite reverse; }
+
+        @keyframes float1 {
+            0%, 100% { transform: translate(0, 0); }
+            50% { transform: translate(30px, -40px); }
+        }
+        @keyframes float2 {
+            0%, 100% { transform: translate(0, 0); }
+            50% { transform: translate(-40px, 30px); }
+        }
+
+        /* Мерцающие звёздочки на фоне */
+        .stars {
+            position: absolute;
+            inset: 0;
+            z-index: 0;
+            pointer-events: none;
+        }
+        .star {
+            position: absolute;
+            width: 2px;
+            height: 2px;
+            background: #fff;
+            border-radius: 50%;
+            opacity: 0;
+            animation: twinkle 4s infinite;
+        }
+        @keyframes twinkle {
+            0%, 100% { opacity: 0; }
+            50% { opacity: 0.8; }
+        }
+
+        /* Контейнер для экранов */
+        .stage {
+            position: relative;
+            z-index: 2;
+            width: 100%;
+            max-width: 560px;
+            min-height: 400px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .screen {
+            position: absolute;
+            width: 100%;
+            text-align: center;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 1.2s ease, transform 1.2s ease;
+            pointer-events: none;
+            padding: 20px;
+        }
+
+        .screen.active {
+            opacity: 1;
+            transform: translateY(0);
+            pointer-events: auto;
+        }
+
+        .screen.fade-out {
+            opacity: 0;
+            transform: translateY(-20px);
+        }
+
+        /* Экран 1: кнопка */
+        .envelope-btn {
+            background: rgba(212, 165, 116, 0.1);
+            border: 1px solid rgba(212, 165, 116, 0.4);
+            color: #f4e4c1;
+            font-family: 'Cormorant Garamond', serif;
+            font-style: italic;
+            font-size: 1.4rem;
+            padding: 28px 50px;
+            border-radius: 50px;
+            cursor: pointer;
+            letter-spacing: 1px;
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+            touch-action: manipulation;
+            -webkit-user-select: none;
+            user-select: none;
+        }
+        .envelope-btn::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(120deg, transparent, rgba(212, 165, 116, 0.3), transparent);
+            transform: translateX(-100%);
+            transition: transform 0.8s ease;
+        }
+        .envelope-btn:hover::before {
+            transform: translateX(100%);
+        }
+        .envelope-btn:hover {
+            background: rgba(212, 165, 116, 0.2);
+            border-color: rgba(212, 165, 116, 0.7);
+            transform: scale(1.03);
+            box-shadow: 0 0 40px rgba(212, 165, 116, 0.2);
+        }
+        .envelope-btn:active {
+            transform: scale(0.98);
+        }
+        .envelope-btn .sparkle {
+            display: inline-block;
+            animation: pulse 2s infinite;
+        }
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); opacity: 1; }
+            50% { transform: scale(1.2); opacity: 0.7; }
+        }
+
+        /* Экраны с поздравлениями */
+        .greeting-text {
+            font-family: 'Cormorant Garamond', serif;
+            font-style: italic;
+            font-size: 1.8rem;
+            line-height: 1.7;
+            color: #f4e4c1;
+            font-weight: 400;
+            max-width: 480px;
+            margin: 0 auto;
+            text-shadow: 0 2px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        /* Финальный экран */
+        .final-name {
+            font-family: 'Great Vibes', cursive;
+            font-size: 5.5rem;
+            background: linear-gradient(135deg, #f4e4c1 0%, #d4a574 50%, #f4e4c1 100%);
+            background-size: 200% 200%;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: shimmer 4s ease infinite;
+            margin-bottom: 20px;
+            line-height: 1.1;
+        }
+        @keyframes shimmer {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+
+        .final-subtitle {
+            font-family: 'Cormorant Garamond', serif;
+            font-style: italic;
+            font-size: 1.6rem;
+            color: #e8d5a8;
+            letter-spacing: 2px;
+            opacity: 0;
+            animation: fadeUp 1.2s ease forwards 0.8s;
+        }
+
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(15px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Конфетти */
+        .confetti-container {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 10;
+            overflow: hidden;
+        }
+        .confetti {
+            position: absolute;
+            font-size: 28px;
+            left: 50%;
+            top: 50%;
+            opacity: 0;
+            will-change: transform, opacity;
+        }
+
+        /* Адаптив */
+        @media (max-width: 480px) {
+            .greeting-text { font-size: 1.4rem; line-height: 1.6; }
+            .final-name { font-size: 3.8rem; }
+            .final-subtitle { font-size: 1.2rem; }
+            .envelope-btn { font-size: 1.1rem; padding: 22px 36px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="glow glow1"></div>
+    <div class="glow glow2"></div>
+    <div class="glow glow3"></div>
+    <div class="stars" id="stars"></div>
+
+    <div class="stage">
+        <!-- Экран 1: Кнопка -->
+        <div class="screen active" id="screen1">
+            <button class="envelope-btn" onclick="startSequence()">
+                Здесь кое-что для тебя... <span class="sparkle">✨</span>
+            </button>
+        </div>
+
+        <!-- Экран 2: Первое поздравление -->
+        <div class="screen" id="screen2">
+            <p class="greeting-text">
+                Пусть рядом всегда будут люди,<br>
+                которым можно довериться без слов.<br><br>
+                Те, с кем вечера становятся тёплыми,<br>
+                а любое молчание — уютным.
+            </p>
+        </div>
+
+        <!-- Экран 3: Вера в себя -->
+        <div class="screen" id="screen3">
+            <p class="greeting-text">
+                Верь в себя, даже когда кажется сложно.<br><br>
+                Ты гораздо сильнее, чем думаешь,<br>
+                и способна на гораздо большее,<br>
+                чем можешь представить прямо сейчас.
+            </p>
+        </div>
+
+        <!-- Экран 4: Улыбка -->
+        <div class="screen" id="screen4">
+            <p class="greeting-text">
+                Пусть улыбка чаще появляется<br>
+                на твоём лице —<br><br>
+                ведь она так тебе идёт<br>
+                и делает этот мир чуточку теплее.
+            </p>
+        </div>
+
+        <!-- Экран 5: От себя -->
+        <div class="screen" id="screen5">
+            <p class="greeting-text">
+                Пусть этот мир отвечает тебе взаимностью<br>
+                на каждую твою доброту и свет.
+            </p>
+        </div>
+
+        <!-- Экран 6: Финал -->
+        <div class="screen" id="screen6">
+            <h1 class="final-name">С Днём Рождения, Соня</h1>
+            <p class="final-subtitle">этот день — только твой</p>
+        </div>
+    </div>
+
+    <div class="confetti-container" id="confetti"></div>
+
+    <script>
+        // Создаём звёздочки на фоне
+        const starsContainer = document.getElementById('stars');
+        for (let i = 0; i < 60; i++) {
+            const star = document.createElement('div');
+            star.className = 'star';
+            star.style.left = Math.random() * 100 + '%';
+            star.style.top = Math.random() * 100 + '%';
+            star.style.animationDelay = Math.random() * 4 + 's';
+            star.style.animationDuration = (3 + Math.random() * 3) + 's';
+            starsContainer.appendChild(star);
+        }
+
+        let currentScreen = 1;
+
+        function showScreen(num) {
+            document.querySelectorAll('.screen').forEach(s => {
+                s.classList.remove('active');
+            });
+            setTimeout(() => {
+                document.getElementById('screen' + num).classList.add('active');
+            }, 100);
+        }
+
+        function fadeOutCurrent() {
+            const current = document.getElementById('screen' + currentScreen);
+            current.classList.add('fade-out');
+            current.classList.remove('active');
+        }
+
+        function startSequence() {
+            // Экран 1 -> 2
+            fadeOutCurrent();
+            currentScreen = 2;
+            setTimeout(() => showScreen(2), 800);
+
+            // Экран 2 -> 3 (через 8 секунд)
+            setTimeout(() => {
+                fadeOutCurrent();
+                currentScreen = 3;
+                setTimeout(() => showScreen(3), 800);
+            }, 8800);
+
+            // Экран 3 -> 4 (через 8 секунд)
+            setTimeout(() => {
+                fadeOutCurrent();
+                currentScreen = 4;
+                setTimeout(() => showScreen(4), 800);
+            }, 17600);
+
+            // Экран 4 -> 5 (через 8 секунд)
+            setTimeout(() => {
+                fadeOutCurrent();
+                currentScreen = 5;
+                setTimeout(() => showScreen(5), 800);
+            }, 26400);
+
+            // Экран 5 -> взрыв конфетти -> финал (через 8 секунд)
+            setTimeout(() => {
+                fadeOutCurrent();
+                // Сначала запускаем взрыв конфетти
+                launchConfetti();
+                // Потом показываем финальный экран после того, как взрыв рассеется
+                setTimeout(() => {
+                    currentScreen = 6;
+                    showScreen(6);
+                }, 4500);
+            }, 35200);
+        }
+
+        // Взрыв смайликов с затуханием
+        function launchConfetti() {
+            const emojis = ['🎉', '🎊', '✨', '🎈', '🌟', '💫', '🥂', '🌸', '💐', '🎁', '⭐'];
+            const container = document.getElementById('confetti');
+            const count = 120;
+            const screenWidth = window.innerWidth;
+            const screenHeight = window.innerHeight;
+
+            for (let i = 0; i < count; i++) {
+                const el = document.createElement('span');
+                el.className = 'confetti';
+                el.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+
+                // Случайное направление и расстояние - увеличено для покрытия всего экрана
+                const angle = (Math.random() * 360) * (Math.PI / 180);
+                const distance = 300 + Math.random() * 600; // Увеличено расстояние
+                const dx = Math.cos(angle) * distance;
+                const dy = Math.sin(angle) * distance;
+                const rotation = Math.random() * 720 - 360;
+                const duration = 3500 + Math.random() * 2000; // Увеличена длительность
+                const delay = Math.random() * 600;
+                const size = 22 + Math.random() * 24;
+
+                el.style.fontSize = size + 'px';
+                
+                // Взрыв с затуханием
+                el.animate([
+                    { 
+                        transform: 'translate(-50%, -50%) translate(0, 0) rotate(0deg) scale(0)',
+                        opacity: 1
+                    },
+                    {
+                        transform: `translate(-50%, -50%) translate(${dx * 0.6}px, ${dy * 0.6 - 150}px) rotate(${rotation * 0.5}deg) scale(1.3)`,
+                        opacity: 1,
+                        offset: 0.4
+                    },
+                    { 
+                        transform: `translate(-50%, -50%) translate(${dx}px, ${dy + 250}px) rotate(${rotation}deg) scale(0.3)`,
+                        opacity: 0
+                    }
+                ], {
+                    duration: duration,
+                    delay: delay,
+                    easing: 'cubic-bezier(0.25, 0.46, 0.45, 0.94)',
+                    fill: 'forwards'
+                });
+
+                container.appendChild(el);
+
+                // Удаляем элемент после анимации
+                setTimeout(() => el.remove(), duration + delay + 100);
+            }
+
+            // Повторный взрыв через 1.5 секунды для эффекта волны
+            setTimeout(() => {
+                for (let i = 0; i < 60; i++) {
+                    const el = document.createElement('span');
+                    el.className = 'confetti';
+                    el.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+                    const angle = (Math.random() * 360) * (Math.PI / 180);
+                    const distance = 250 + Math.random() * 500;
+                    const dx = Math.cos(angle) * distance;
+                    const dy = Math.sin(angle) * distance;
+                    const rotation = Math.random() * 720 - 360;
+                    const duration = 4000 + Math.random() * 1500;
+                    const size = 20 + Math.random() * 22;
+
+                    el.style.fontSize = size + 'px';
+                    el.animate([
+                        { transform: 'translate(-50%, -50%) translate(0, 0) rotate(0deg) scale(0)', opacity: 1 },
+                        { 
+                            transform: `translate(-50%, -50%) translate(${dx * 0.5}px, ${dy * 0.5 - 100}px) rotate(${rotation * 0.5}deg) scale(1.2)`,
+                            opacity: 1,
+                            offset: 0.4
+                        },
+                        { transform: `translate(-50%, -50%) translate(${dx}px, ${dy + 200}px) rotate(${rotation}deg) scale(0.2)`, opacity: 0 }
+                    ], {
+                        duration: duration,
+                        easing: 'cubic-bezier(0.25, 0.46, 0.45, 0.94)',
+                        fill: 'forwards'
+                    });
+                    container.appendChild(el);
+                    setTimeout(() => el.remove(), duration + 100);
+                }
+            }, 1500);
+        }
+    </script>
+</body>
+</html>
